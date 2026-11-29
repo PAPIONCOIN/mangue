@@ -6,7 +6,21 @@
 <title>MANGUE</title>
 <style>
 * { margin: 0; padding: 0; }
-html, body { height: 100%; background: #000 url('Emblema MANGUE sobre pôr do sol.png') center/80% no-repeat; }
+html, body {
+  height: 100%;
+  background: #000 url('Emblema MANGUE sobre pôr do sol.png') center/contain no-repeat;
+}
+@media (max-width: 768px) {
+  html, body {
+    background-size: 90% auto;
+    background-position: center;
+  }
+}
+@media (max-width: 480px) {
+  html, body {
+    background-size: 95% auto;
+  }
+}
 </style>
 </head>
 <body></body>
