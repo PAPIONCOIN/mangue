@@ -8,20 +8,23 @@
 * { margin: 0; padding: 0; }
 html, body {
   height: 100%;
-  background: #000 url('Emblema MANGUE sobre pôr do sol.png') center/contain no-repeat;
+  background: #fff url('crab-pattern.png') repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.emblem {
+  max-width: 80%;
+  max-height: 60vh;
+  border-radius: 50%;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
 }
 @media (max-width: 768px) {
-  html, body {
-    background-size: 90% auto;
-    background-position: center;
-  }
-}
-@media (max-width: 480px) {
-  html, body {
-    background-size: 95% auto;
-  }
+  .emblem { max-width: 90%; max-height: 50vh; }
 }
 </style>
 </head>
-<body></body>
+<body>
+<img src="Emblema MANGUE sobre pôr do sol.png" alt="MANGUE" class="emblem">
+</body>
 </html>
