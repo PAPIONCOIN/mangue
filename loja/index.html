@@ -16,6 +16,8 @@ header{background:var(--black);padding:1.2rem 3rem;display:flex;justify-content:
 .logo img{height:32px;margin-right:.8rem;filter:invert(1)}
 nav a{color:#fff;text-decoration:none;margin-left:2rem;font-size:.8rem;letter-spacing:1px;text-transform:uppercase;opacity:.8;transition:opacity .3s}
 nav a:hover{opacity:1}
+.cart-icon{position:relative;cursor:pointer}
+.cart-count{position:absolute;top:-8px;right:-8px;background:var(--accent);color:var(--black);font-size:.6rem;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600}
 .hero{height:80vh;background:linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.3)),url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1920') center/cover;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff}
 .hero h1{font-size:clamp(3rem,8vw,5rem);font-weight:300;letter-spacing:12px}
 .hero p{margin-top:1.5rem;font-weight:300;letter-spacing:3px;font-size:.9rem}
@@ -37,6 +39,8 @@ nav a:hover{opacity:1}
 .price{margin-top:.5rem;font-weight:500;color:var(--gray)}
 .buy-btn{display:block;width:calc(100% - 2rem);margin:1rem auto 1.5rem;padding:.8rem;background:var(--black);color:#fff;border:none;font-size:.7rem;letter-spacing:2px;cursor:pointer;transition:background .3s}
 .buy-btn:hover{background:var(--accent);color:var(--black)}
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(100px);background:var(--black);color:#fff;padding:1rem 2rem;font-size:.8rem;letter-spacing:1px;opacity:0;transition:all .3s;z-index:200}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
 footer{background:var(--black);color:#fff;padding:3rem;text-align:center;margin-top:4rem;font-size:.8rem;letter-spacing:1px}
 footer a{color:var(--accent);text-decoration:none}
 </style>
@@ -50,6 +54,7 @@ MANGUE
 <nav>
 <a href="#produtos">Moda Praia</a>
 <a href="#contato">Contato</a>
+<span class="cart-icon">🛒<span class="cart-count" id="cartCount">0</span></span>
 </nav>
 </header>
 <section class="hero">
@@ -70,15 +75,47 @@ MANGUE
 <section class="prods" id="produtos">
 <h2>DESTAQUES</h2>
 <div class="grid">
-<article class="prod"><img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600" alt="Biquíni MANGUE"><div class="prod-info"><h4>Biquíni MANGUE</h4><div class="price">R$ 189</div></div><button class="buy-btn" onclick="alert('Produto adicionado!')">COMPRAR</button></article>
-<article class="prod"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600" alt="Sunga"><div class="prod-info"><h4>Sunga Black</h4><div class="price">R$ 129</div></div><button class="buy-btn" onclick="alert('Produto adicionado!')">COMPRAR</button></article>
-<article class="prod"><img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=600" alt="Canga"><div class="prod-info"><h4>Canga Sunset</h4><div class="price">R$ 89</div></div><button class="buy-btn" onclick="alert('Produto adicionado!')">COMPRAR</button></article>
-<article class="prod"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600" alt="Camiseta"><div class="prod-info"><h4>Camiseta Surf</h4><div class="price">R$ 149</div></div><button class="buy-btn" onclick="alert('Produto adicionado!')">COMPRAR</button></article>
+<article class="prod" data-name="Biquíni MANGUE" data-price="189"><img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600" alt="Biquíni MANGUE"><div class="prod-info"><h4>Biquíni MANGUE</h4><div class="price">R$ 189</div></div><button class="buy-btn">COMPRAR</button></article>
+<article class="prod" data-name="Sunga Black" data-price="129"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600" alt="Sunga"><div class="prod-info"><h4>Sunga Black</h4><div class="price">R$ 129</div></div><button class="buy-btn">COMPRAR</button></article>
+<article class="prod" data-name="Canga Sunset" data-price="89"><img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=600" alt="Canga"><div class="prod-info"><h4>Canga Sunset</h4><div class="price">R$ 89</div></div><button class="buy-btn">COMPRAR</button></article>
+<article class="prod" data-name="Camiseta Surf" data-price="149"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600" alt="Camiseta"><div class="prod-info"><h4>Camiseta Surf</h4><div class="price">R$ 149</div></div><button class="buy-btn">COMPRAR</button></article>
 </div>
 </section>
 <footer id="contato">
 <p>MANGUE</p>
 <p style="margin-top:1rem"><a href="mailto:manguesurf@gmail.com">manguesurf@gmail.com</a></p>
 </footer>
+<div class="toast" id="toast">Produto adicionado ao carrinho</div>
+<script>
+let cart = [];
+const cartCount = document.getElementById('cartCount');
+const toast = document.getElementById('toast');
+
+document.querySelectorAll('.buy-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const prod = this.closest('.prod');
+    const name = prod.dataset.name;
+    const price = prod.dataset.price;
+    cart.push({name, price});
+    cartCount.textContent = cart.length;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2000);
+  });
+});
+
+document.querySelector('.cart-icon').addEventListener('click', function() {
+  if (cart.length === 0) {
+    toast.textContent = 'Carrinho vazio';
+  } else {
+    const total = cart.reduce((sum, item) => sum + parseInt(item.price), 0);
+    toast.textContent = `${cart.length} itens — R$ ${total}`;
+  }
+  toast.classList.add('show');
+  setTimeout(() => {
+    toast.classList.remove('show');
+    toast.textContent = 'Produto adicionado ao carrinho';
+  }, 2000);
+});
+</script>
 </body>
 </html>
