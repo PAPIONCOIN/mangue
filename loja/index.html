@@ -29,12 +29,14 @@ nav a:hover{opacity:1}
 .prods{padding:4rem 3rem;max-width:1400px;margin:0 auto}
 .prods h2{text-align:center;margin-bottom:3rem;font-weight:300;letter-spacing:6px;font-size:1.2rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem}
-.prod{background:#fff;transition:transform .3s,box-shadow .3s}
+.prod{background:#fff;transition:transform .3s,box-shadow .3s;position:relative}
 .prod:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(0,0,0,.1)}
 .prod img{width:100%;height:320px;object-fit:cover}
 .prod-info{padding:1.5rem;text-align:center}
 .prod-info h4{font-weight:400;font-size:.9rem;letter-spacing:1px}
 .price{margin-top:.5rem;font-weight:500;color:var(--gray)}
+.buy-btn{display:block;width:calc(100% - 2rem);margin:1rem auto 1.5rem;padding:.8rem;background:var(--black);color:#fff;border:none;font-size:.7rem;letter-spacing:2px;cursor:pointer;transition:background .3s}
+.buy-btn:hover{background:var(--accent);color:var(--black)}
 footer{background:var(--black);color:#fff;padding:3rem;text-align:center;margin-top:4rem;font-size:.8rem;letter-spacing:1px}
 footer a{color:var(--accent);text-decoration:none}
 </style>
@@ -68,10 +70,10 @@ MANGUE
 <section class="prods" id="produtos">
 <h2>DESTAQUES</h2>
 <div class="grid">
-<article class="prod"><img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600" alt="Biquíni MANGUE"><div class="prod-info"><h4>Biquíni MANGUE</h4><div class="price">R$ 189</div></div></article>
-<article class="prod"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600" alt="Sunga"><div class="prod-info"><h4>Sunga Black</h4><div class="price">R$ 129</div></div></article>
-<article class="prod"><img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=600" alt="Canga"><div class="prod-info"><h4>Canga Sunset</h4><div class="price">R$ 89</div></div></article>
-<article class="prod"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600" alt="Camiseta"><div class="prod-info"><h4>Camiseta Surf</h4><div class="price">R$ 149</div></div></article>
+<article class="prod"><img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600" alt="Biquíni MANGUE"><div class="prod-info"><h4>Biquíni MANGUE</h4><div class="price">R$ 189</div></div><button class="buy-btn" onclick="alert('Produto adicionado!')">COMPRAR</button></article>
+<article class="prod"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600" alt="Sunga"><div class="prod-info"><h4>Sunga Black</h4><div class="price">R$ 129</div></div><button class="buy-btn" onclick="alert('Produto adicionado!')">COMPRAR</button></article>
+<article class="prod"><img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=600" alt="Canga"><div class="prod-info"><h4>Canga Sunset</h4><div class="price">R$ 89</div></div><button class="buy-btn" onclick="alert('Produto adicionado!')">COMPRAR</button></article>
+<article class="prod"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600" alt="Camiseta"><div class="prod-info"><h4>Camiseta Surf</h4><div class="price">R$ 149</div></div><button class="buy-btn" onclick="alert('Produto adicionado!')">COMPRAR</button></article>
 </div>
 </section>
 <footer id="contato">
