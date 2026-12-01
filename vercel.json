@@ -1,14 +1,10 @@
 {
-  "rewrites": [
+  "redirects": [
     {
       "source": "/",
       "has": [{ "type": "host", "value": "loja.mangue.com.br" }],
-      "destination": "/loja/index.html"
-    },
-    {
-      "source": "/:path*",
-      "has": [{ "type": "host", "value": "loja.mangue.com.br" }],
-      "destination": "/loja/index.html"
+      "destination": "https://mangue.com.br/loja/",
+      "permanent": false
     }
   ]
 }
