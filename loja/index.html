@@ -13,15 +13,15 @@
 body{font-family:'Roboto',sans-serif;background:var(--white);color:var(--black)}
 header{background:var(--black);color:var(--white);padding:1rem 3rem;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}
 .logo{display:flex;align-items:center;text-decoration:none;color:var(--white)}
-.logo img{height:40px;margin-right:.8rem}
-.logo span{font-family:'Oswald',sans-serif;font-size:1.6rem;letter-spacing:3px;font-weight:500}
+.logo img{height:36px;margin-right:.8rem;filter:invert(1)}
+.logo span{font-family:'Oswald',sans-serif;font-size:1.5rem;letter-spacing:3px;font-weight:500}
 nav{display:flex;align-items:center;gap:2rem}
 nav a{color:var(--white);text-decoration:none;font-size:.8rem;letter-spacing:1px;text-transform:uppercase;opacity:.85;transition:opacity .3s}
 nav a:hover{opacity:1}
 .cart{position:relative;cursor:pointer;font-size:1.2rem}
 .cart-count{position:absolute;top:-8px;right:-10px;background:var(--accent);color:var(--white);font-size:.6rem;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:500}
-.hero{height:85vh;background:linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1920') center/cover;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--white)}
-.hero h1{font-family:'Oswald',sans-serif;font-size:clamp(3rem,8vw,5.5rem);font-weight:500;letter-spacing:6px}
+.hero{height:80vh;background:linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.3)),url('../Emblema%20MANGUE%20sobre%20p%C3%B4r%20do%20sol.png') center/cover;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--white)}
+.hero h1{font-family:'Oswald',sans-serif;font-size:clamp(2.5rem,7vw,4.5rem);font-weight:500;letter-spacing:6px;text-shadow:0 2px 10px rgba(0,0,0,.3)}
 .hero p{margin-top:1rem;font-size:1rem;letter-spacing:3px;font-weight:300}
 .btn{display:inline-block;margin-top:2rem;padding:1rem 2.5rem;background:var(--accent);color:var(--white);text-decoration:none;font-size:.8rem;letter-spacing:2px;font-weight:500;transition:background .3s}
 .btn:hover{background:#c44d00}
@@ -30,14 +30,14 @@ nav a:hover{opacity:1}
 @media(max-width:500px){.cats{grid-template-columns:repeat(2,1fr)}}
 .cat{background:var(--sand);padding:2rem 1rem;text-align:center;text-decoration:none;color:var(--black);transition:background .3s}
 .cat:hover{background:#eee}
-.cat h3{font-family:'Oswald',sans-serif;font-size:.9rem;letter-spacing:2px;font-weight:500}
+.cat h3{font-family:'Oswald',sans-serif;font-size:.85rem;letter-spacing:2px;font-weight:500}
 .prods{padding:4rem 3rem;max-width:1400px;margin:0 auto}
-.prods h2{font-family:'Oswald',sans-serif;text-align:center;font-weight:500;letter-spacing:4px;font-size:1.8rem;margin-bottom:3rem}
+.prods h2{font-family:'Oswald',sans-serif;text-align:center;font-weight:500;letter-spacing:4px;font-size:1.6rem;margin-bottom:3rem}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:500px){.grid{grid-template-columns:1fr}header{padding:1rem 1.5rem}.prods{padding:2rem 1rem}}
 .prod{background:var(--sand);position:relative;overflow:hidden}
-.prod img{width:100%;height:300px;object-fit:cover;transition:transform .4s}
+.prod img{width:100%;height:280px;object-fit:cover;transition:transform .4s}
 .prod:hover img{transform:scale(1.05)}
 .prod-info{padding:1.2rem;text-align:center;background:var(--white)}
 .prod-info h4{font-weight:500;font-size:.85rem}
@@ -82,10 +82,10 @@ footer a{color:var(--accent);text-decoration:none}
 <section class="prods" id="produtos">
 <h2>DESTAQUES</h2>
 <div class="grid">
-<article class="prod" data-n="Biquíni MANGUE" data-p="189"><img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600" alt=""><div class="prod-info"><h4>Biquíni MANGUE</h4><div class="price">R$ 189</div></div><button class="buy">COMPRAR</button></article>
-<article class="prod" data-n="Sunga Black" data-p="129"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600" alt=""><div class="prod-info"><h4>Sunga Black</h4><div class="price">R$ 129</div></div><button class="buy">COMPRAR</button></article>
-<article class="prod" data-n="Canga Sunset" data-p="89"><img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=600" alt=""><div class="prod-info"><h4>Canga Sunset</h4><div class="price">R$ 89</div></div><button class="buy">COMPRAR</button></article>
-<article class="prod" data-n="Camiseta Surf" data-p="149"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600" alt=""><div class="prod-info"><h4>Camiseta Surf</h4><div class="price">R$ 149</div></div><button class="buy">COMPRAR</button></article>
+<article class="prod" data-n="Biquíni MANGUE" data-p="189"><img src="../mangue2.png" alt="Biquíni MANGUE"><div class="prod-info"><h4>Biquíni MANGUE</h4><div class="price">R$ 189</div></div><button class="buy">COMPRAR</button></article>
+<article class="prod" data-n="Sunga Black" data-p="129"><img src="../Emblema%20MANGUE%20sobre%20p%C3%B4r%20do%20sol.png" alt="Sunga"><div class="prod-info"><h4>Sunga Black</h4><div class="price">R$ 129</div></div><button class="buy">COMPRAR</button></article>
+<article class="prod" data-n="Canga Sunset" data-p="89"><img src="../mangue2.png" alt="Canga"><div class="prod-info"><h4>Canga Sunset</h4><div class="price">R$ 89</div></div><button class="buy">COMPRAR</button></article>
+<article class="prod" data-n="Camiseta Surf" data-p="149"><img src="../Emblema%20MANGUE%20sobre%20p%C3%B4r%20do%20sol.png" alt="Camiseta"><div class="prod-info"><h4>Camiseta Surf</h4><div class="price">R$ 149</div></div><button class="buy">COMPRAR</button></article>
 </div>
 </section>
 <footer id="contato">
