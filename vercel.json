@@ -4,6 +4,11 @@
       "source": "/",
       "has": [{ "type": "host", "value": "loja.mangue.com.br" }],
       "destination": "/loja/index.html"
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "loja.mangue.com.br" }],
+      "destination": "/loja/index.html"
     }
   ]
 }
