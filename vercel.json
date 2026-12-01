@@ -5,6 +5,12 @@
       "has": [{ "type": "host", "value": "loja.mangue.com.br" }],
       "destination": "https://mangue.com.br/loja/",
       "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "www.loja.mangue.com.br" }],
+      "destination": "https://mangue.com.br/loja/",
+      "permanent": false
     }
   ]
 }
