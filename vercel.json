@@ -3,12 +3,7 @@
     {
       "source": "/",
       "has": [{ "type": "host", "value": "loja.mangue.com.br" }],
-      "destination": "/loja.html"
-    },
-    {
-      "source": "/(.*)",
-      "has": [{ "type": "host", "value": "loja.mangue.com.br" }],
-      "destination": "/loja.html"
+      "destination": "/loja/index.html"
     }
   ]
 }
