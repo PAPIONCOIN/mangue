@@ -1,14 +1,29 @@
 {
   "rewrites": [
-    { "source": "/", "destination": "/loja.html", "has": [{ "type": "host", "value": "loja.mangue.com.br" }] },
-    { "source": "/(.*)", "destination": "/$1" }
+    { "source": "/", "destination": "/loja.html", "has": [{ "type": "host", "value": "loja.mangue.com.br" }] }
   ],
   "headers": [
     {
+      "source": "/(.*\\.(png|jpg|jpeg|webp|gif|svg|ico))",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/(.*\\.(css|js))",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
       "source": "/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=3600" }
+        { "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" }
       ]
     }
-  ]
+  ],
+  "cleanUrls": true,
+  "trailingSlash": false
 }
