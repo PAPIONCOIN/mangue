@@ -1,9 +1,9 @@
 {
   "rewrites": [
     {
-      "source": "/",
+      "source": "/:path*",
       "has": [{ "type": "host", "value": "loja.mangue.com.br" }],
-      "destination": "/loja/index.html"
+      "destination": "/loja/:path*"
     }
   ]
 }
