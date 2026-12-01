@@ -1,14 +1,14 @@
 {
   "rewrites": [
-    { "source": "/", "destination": "/loja.html", "has": [{ "type": "host", "value": "loja.mangue.com.br" }] }
-  ],
-  "headers": [
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "loja.mangue.com.br" }],
+      "destination": "/loja.html"
+    },
     {
       "source": "/(.*)",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" },
-        { "key": "X-Content-Type-Options", "value": "nosniff" }
-      ]
+      "has": [{ "type": "host", "value": "loja.mangue.com.br" }],
+      "destination": "/loja.html"
     }
   ]
 }
