@@ -120,39 +120,11 @@ html:has(.mangue-home) {
   background: #eee8d6;
 }
 
-.home-identity-inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, .85fr);
-  align-items: center;
-  gap: clamp(2rem, 7vw, 8rem);
-}
-
-.home-identity-copy {
-  grid-area: 1 / 2;
-  max-width: 32rem;
-}
-
-.home-identity-copy h2 {
-  font-size: clamp(2.8rem, 5.5vw, 5.9rem);
-}
-
-.home-identity-copy h2 span {
-  display: block;
-}
-
-.home-identity-copy p {
-  max-width: 35ch;
-  margin-top: 1rem;
-  color: var(--muted);
-  font-size: clamp(1rem, 1.3vw, 1.14rem);
-  line-height: 1.7;
-}
-
 .home-emblem {
   display: block;
-  grid-area: 1 / 1;
-  width: 100%;
+  width: min(100%, 46rem);
   height: auto;
+  margin-inline: auto;
   outline: 1px solid rgb(11 34 48 / 20%);
   outline-offset: -1px;
 }
@@ -295,10 +267,6 @@ html:has(.mangue-home) {
 }
 
 @media (max-width: 860px) {
-  .home-identity-inner {
-    gap: 2rem;
-  }
-
   .home-hero h1 {
     font-size: clamp(3.45rem, 9vw, 8rem);
   }
@@ -348,19 +316,6 @@ html:has(.mangue-home) {
   .home-hero p {
     max-width: 28ch;
     margin-block: .9rem 1.2rem;
-  }
-
-  .home-identity-inner {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.35rem;
-  }
-
-  .home-identity-copy, .home-emblem {
-    grid-area: auto;
-  }
-
-  .home-identity-copy h2 span {
-    display: inline;
   }
 
   .home-section-header {
