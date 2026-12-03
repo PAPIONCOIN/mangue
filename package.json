@@ -1,0 +1,18 @@
+{
+  "name": "mangue",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node shop/build.mjs"
+  },
+  "engines": {
+    "node": "24.x"
+  },
+  "dependencies": {
+    "@vercel/blob": "2.9.0"
+  },
+  "overrides": {
+    "@vercel/cli-config": { "zod": "4.6.6" }
+  }
+}

@@ -1,16 +1,66 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "public",
   "redirects": [
     {
-      "source": "/",
-      "has": [{ "type": "host", "value": "loja.mangue.com.br" }],
-      "destination": "https://mangue.com.br/loja/",
+      "source": "/loja/:path*",
+      "destination": "https://loja.mangue.com.br/",
       "permanent": false
     },
     {
-      "source": "/",
-      "has": [{ "type": "host", "value": "www.loja.mangue.com.br" }],
-      "destination": "https://mangue.com.br/loja/",
+      "source": "/loja.html",
+      "destination": "https://loja.mangue.com.br/",
       "permanent": false
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.loja.mangue.com.br" }],
+      "destination": "https://loja.mangue.com.br/:path*",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "loja.mangue.com.br" }],
+      "destination": "/store.html"
+    },
+    {
+      "source": "/index.html",
+      "has": [{ "type": "host", "value": "loja.mangue.com.br" }],
+      "destination": "/store.html"
+    },
+    {
+      "source": "/admin",
+      "has": [{ "type": "host", "value": "loja.mangue.com.br" }],
+      "destination": "/admin.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "loja.mangue.com.br" }],
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; font-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests"
+        },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+      ]
+    },
+    {
+      "source": "/admin.html",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; font-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'"
+        },
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
     }
   ]
 }

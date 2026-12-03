@@ -1,0 +1,140 @@
+.admin-header, .admin-toolbar {
+  display: flex;
+  min-height: 4.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.admin-main {
+  max-width: 66rem;
+  padding-block: 2.5rem 4rem;
+}
+
+.admin-main h1 {
+  font-size: clamp(3rem, 8vw, 5rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.admin-main h2, .admin-editor h2 {
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.admin-status:not(:empty) {
+  margin: .7rem 0;
+}
+
+.admin-login, .admin-product-form {
+  display: grid;
+  gap: .85rem;
+}
+
+.admin-login {
+  max-width: 24rem;
+  margin-top: 1.2rem;
+}
+
+.admin-login label, .admin-product-form label {
+  display: grid;
+  align-items: start;
+  gap: .3rem;
+  font-weight: 600;
+}
+
+.admin-toolbar {
+  margin-block: 1.25rem .5rem;
+}
+
+.admin-products {
+  display: grid;
+  gap: .6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-products li {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .7rem;
+  padding: .65rem;
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+
+.admin-products img {
+  object-fit: cover;
+}
+
+.admin-products h3 {
+  margin: 0;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.admin-products p {
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.admin-row-actions, .admin-delete-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+
+.admin-editor {
+  width: min(40rem, calc(100% - 1.5rem));
+  max-height: calc(100dvh - 1.5rem);
+  padding: clamp(1rem, 4vw, 1.85rem);
+}
+
+.admin-editor h2 {
+  margin: .2rem 2.5rem 1.15rem 0;
+}
+
+.admin-product-form {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.admin-product-form .full-row {
+  grid-column: 1 / -1;
+}
+
+.admin-product-form .admin-status:empty {
+  display: none;
+}
+
+.admin-delete {
+  width: min(28rem, calc(100% - 1.5rem));
+}
+
+.admin-delete-actions {
+  margin-top: 1.15rem;
+  justify-content: end;
+}
+
+.admin button:disabled, .store .button:disabled {
+  cursor: default;
+  opacity: .6;
+}
+
+@media (max-width: 510px) {
+  .admin-header .brand {
+    font-size: 1.8rem;
+  }
+
+  .admin-products li {
+    grid-template-columns: 3.25rem minmax(0, 1fr);
+  }
+
+  .admin-row-actions {
+    grid-column: 1 / -1;
+  }
+
+  .admin-product-form {
+    grid-template-columns: 1fr;
+  }
+}

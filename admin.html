@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Painel da loja | MANGUE</title>
+  <link rel="icon" href="/assets/caranguejo.png" type="image/png">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/store.css">
+  <link rel="stylesheet" href="/admin.css">
+  <script src="/admin.js" defer></script>
+</head>
+<body class="store admin">
+  <header class="site-header">
+    <div class="shell admin-header">
+      <a class="brand" href="https://loja.mangue.com.br/" aria-label="Abrir Loja MANGUE">
+        <img src="/assets/caranguejo.png" width="41" height="30" alt="">
+        <span>MANGUE</span>
+      </a>
+      <button type="button" class="button card-button" id="admin-logout" hidden>Sair</button>
+    </div>
+  </header>
+  <main class="shell admin-main">
+    <h1>Painel da loja</h1>
+    <p id="admin-status" class="admin-status" role="status"></p>
+    <form class="admin-login" id="admin-login" hidden>
+      <label>
+        Senha do administrador
+        <input type="password" name="password" autocomplete="current-password" maxlength="256" required>
+      </label>
+      <button type="submit" class="button button-dark">Entrar</button>
+    </form>
+    <section id="admin-catalog" aria-labelledby="admin-catalog-title" hidden>
+      <div class="admin-toolbar">
+        <h2 id="admin-catalog-title">Produtos</h2>
+        <button type="button" class="button button-dark" id="new-product">Cadastrar produto</button>
+      </div>
+      <p id="admin-empty" hidden>O catálogo está vazio.</p>
+      <ul id="admin-products" class="admin-products"></ul>
+    </section>
+  </main>
+  <dialog class="admin-editor" id="admin-editor" aria-labelledby="admin-editor-title">
+    <form method="dialog" class="modal-close">
+      <button type="submit" class="close-button" aria-label="Fechar edição">×</button>
+    </form>
+    <h2 id="admin-editor-title">Cadastrar produto</h2>
+    <form id="admin-product-form" class="admin-product-form">
+      <label class="full-row">
+        Nome
+        <input name="name" type="text" minlength="2" maxlength="65" required>
+      </label>
+      <label>
+        Categoria
+        <select name="category">
+          <option value="moda-praia">Moda praia</option>
+          <option value="bones">Bonés</option>
+          <option value="cangas-camisetas">Cangas e camisetas</option>
+        </select>
+      </label>
+      <label>
+        Preço em reais
+        <input name="price" type="number" min="0.01" max="99999.99" step="0.01" inputmode="decimal" required>
+      </label>
+      <label>
+        Estoque
+        <input name="stock" type="number" min="0" max="99999" step="1" inputmode="numeric" required>
+      </label>
+      <label>
+        Tamanhos separados por vírgula
+        <input name="sizes" type="text" maxlength="210" placeholder="P, M, G">
+      </label>
+      <label class="full-row">
+        Descrição
+        <textarea name="description" maxlength="450" rows="3"></textarea>
+      </label>
+      <label class="full-row">
+        Foto JPEG, PNG ou WebP de até 2 MB
+        <input name="photo" type="file" accept="image/jpeg,image/png,image/webp">
+      </label>
+      <label>
+        Peso (g)
+        <input name="weightGrams" type="number" min="1" max="30000" step="1" required>
+      </label>
+      <label>
+        Largura (cm)
+        <input name="widthCm" type="number" min="1" max="100" step="1" required>
+      </label>
+      <label>
+        Altura (cm)
+        <input name="heightCm" type="number" min="1" max="100" step="1" required>
+      </label>
+      <label>
+        Comprimento (cm)
+        <input name="lengthCm" type="number" min="1" max="100" step="1" required>
+      </label>
+      <p id="admin-editor-status" class="full-row admin-status" role="status"></p>
+      <button type="submit" class="full-row button button-dark">Salvar produto</button>
+    </form>
+  </dialog>
+  <dialog class="admin-editor admin-delete" id="admin-delete" aria-labelledby="admin-delete-title">
+    <h2 id="admin-delete-title">Excluir produto</h2>
+    <p id="admin-delete-message"></p>
+    <p id="admin-delete-status" class="admin-status" role="status"></p>
+    <div class="admin-delete-actions">
+      <form method="dialog"><button type="submit" class="button card-button" autofocus>Cancelar</button></form>
+      <button class="button button-dark" type="button" id="delete-product">Excluir</button>
+    </div>
+  </dialog>
+</body>
+</html>
