@@ -115,18 +115,6 @@ html:has(.mangue-home) {
   outline-color: var(--white);
 }
 
-.home-identity {
-  padding-block: clamp(2.9rem, 6.4vw, 6rem);
-  background: #eee8d6;
-}
-
-.home-emblem {
-  display: block;
-  width: min(100%, 46rem);
-  height: auto;
-  margin-inline: auto;
-}
-
 .home-collection {
   padding-block: clamp(3.1rem, 7vw, 6.25rem);
 }
@@ -264,6 +252,8 @@ html:has(.mangue-home) {
 }
 
 .home-contact {
+  position: relative;
+  isolation: isolate;
   display: flex;
   min-height: clamp(12rem, 24vw, 18rem);
   align-items: center;
@@ -272,6 +262,27 @@ html:has(.mangue-home) {
   gap: 1.35rem 2rem;
   padding-block: 2.4rem;
   border-bottom: 1px solid rgb(255 255 255 / 23%);
+}
+
+.home-contact::before {
+  position: absolute;
+  z-index: -1;
+  inset-block-start: 0;
+  inset-inline-start: 50%;
+  height: 100%;
+  max-width: 100%;
+  aspect-ratio: 960 / 569;
+  transform: translateX(-50%);
+  background: url("/assets/mangue-emblema.webp") center / contain no-repeat;
+  mask-image: radial-gradient(ellipse closest-side, #000 66%, rgb(0 0 0 / 80%) 82%, transparent);
+  opacity: .4;
+  filter: brightness(1.08);
+  pointer-events: none;
+  content: "";
+}
+
+.home-contact h2, .home-email {
+  text-shadow: 0 1px 6px var(--deep);
 }
 
 .home-contact h2 {
@@ -293,20 +304,7 @@ html:has(.mangue-home) {
   display: flex;
   min-height: 5rem;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.home-footer-logo {
-  display: block;
-  flex: none;
-  width: clamp(5.5rem, 11vw, 7rem);
-}
-
-.home-footer-logo img {
-  display: block;
-  width: 100%;
-  height: auto;
+  justify-content: flex-end;
 }
 
 .home-footer-bottom .text-link {
