@@ -1,25 +1,124 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MANGUE | Moda Praia</title>
-<meta name="description" content="MANGUE: moda praia e surfwear. Biquínis, sungas, maiôs, cangas, bonés, camisetas, regatas e acessórios de praia.">
-<link rel="icon" type="image/png" href="crab-logo.png">
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{min-height:100vh;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
-.emblem{width:auto;max-width:min(80vw,500px);max-height:min(55vh,400px);height:auto;display:block;object-fit:contain;margin:0 auto}
-.loja-link{margin-top:1.2rem;padding:.7rem 1.5rem;background:#0a0a0a;color:#fff;text-decoration:none;font-size:.85rem;letter-spacing:1px}
-.contato{margin-top:1rem;font-size:.75rem;color:#666}
-.contato a{color:#0a0a0a;text-decoration:none}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b2230">
+  <meta name="description" content="MANGUE. Moda praia e cultura do surf. Conheça a marca e explore biquínis, sungas, maiôs, bonés, cangas e camisetas.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="MANGUE | Moda praia e cultura do surf">
+  <meta property="og:description" content="Conheça a marca MANGUE e explore a coleção de moda praia e surf.">
+  <meta property="og:url" content="https://mangue.com.br/">
+  <meta property="og:image" content="https://mangue.com.br/assets/mangue-emblema.webp">
+  <meta property="og:image:alt" content="Emblema MANGUE com duas ondas, pôr do sol e caranguejo">
+  <title>MANGUE | Moda praia e cultura do surf</title>
+  <link rel="canonical" href="https://mangue.com.br/">
+  <link rel="icon" type="image/png" href="/assets/caranguejo.png">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/home.css">
 </head>
-<body>
-<a href="https://loja.mangue.com.br/">
-<img src="Emblema MANGUE sobre pôr do sol.png" alt="MANGUE" class="emblem">
-</a>
-<a href="https://loja.mangue.com.br/" class="loja-link">LOJA</a>
-<p class="contato"><a href="mailto:fabio@mangue.com.br">fabio@mangue.com.br</a></p>
+<body class="mangue-home" id="inicio">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header home-header">
+    <div class="shell home-header-inner">
+      <a class="brand" href="#inicio" aria-label="MANGUE, início">
+        <img src="/assets/caranguejo.png" width="40" height="29" alt="">
+        <span>MANGUE</span>
+      </a>
+      <nav class="home-nav" aria-label="Navegação principal">
+        <a href="#marca">A marca</a>
+        <a href="#colecao">Coleção</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <a class="button button-dark home-shop" href="https://loja.mangue.com.br/">Loja online</a>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="home-hero" aria-labelledby="hero-title">
+      <picture class="home-hero-image">
+        <source media="(max-width: 640px)" srcset="/assets/mangue-onda-mobile.webp">
+        <img src="/assets/mangue-onda.webp" width="1760" height="801" fetchpriority="high" alt="">
+      </picture>
+      <div class="shell home-hero-inner">
+        <div class="home-hero-copy">
+          <h1 id="hero-title">Moda praia.<br><span>Cultura do surf.</span></h1>
+          <p>Biquínis, sungas, maiôs e acessórios para os dias de praia.</p>
+          <a class="button button-accent" href="#colecao">Explorar a coleção</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="marca" class="home-identity" aria-labelledby="identity-title">
+      <div class="shell home-identity-inner">
+        <div class="home-identity-copy">
+          <h2 id="identity-title">O emblema <span>MANGUE</span></h2>
+          <p>O caranguejo é a assinatura da MANGUE. No emblema, ele aparece entre duas ondas e as cores do pôr do sol, referências que dão forma à identidade da marca.</p>
+        </div>
+        <img class="home-emblem" src="/assets/mangue-emblema.webp" width="960" height="569" alt="Emblema original MANGUE com duas ondas azuis, um caranguejo preto e o pôr do sol" loading="lazy" decoding="async">
+      </div>
+    </section>
+
+    <section class="shell home-collection" id="colecao" aria-labelledby="collection-title">
+      <div class="home-section-header">
+        <h2 id="collection-title">Explore a coleção</h2>
+        <a class="text-link" href="https://loja.mangue.com.br/#catalogo">Ver na loja</a>
+      </div>
+      <ul class="home-categories">
+        <li>
+          <a class="home-category" href="https://loja.mangue.com.br/?categoria=moda-praia#catalogo">
+            <div class="home-category-image">
+              <img src="/assets/moda-praia.webp" width="880" height="1100" alt="" loading="lazy" decoding="async">
+            </div>
+            <div class="home-category-copy">
+              <h3>Moda praia</h3>
+              <p>Biquínis, sungas e maiôs</p>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="home-category" href="https://loja.mangue.com.br/?categoria=bones#catalogo">
+            <div class="home-category-image home-category-bones">
+              <img src="/assets/bones.webp" width="880" height="1100" alt="" loading="lazy" decoding="async">
+            </div>
+            <div class="home-category-copy">
+              <h3>Bonés</h3>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="home-category" href="https://loja.mangue.com.br/?categoria=cangas-camisetas#catalogo">
+            <div class="home-category-image">
+              <img src="/assets/cangas-camisetas.webp" width="880" height="1100" alt="" loading="lazy" decoding="async">
+            </div>
+            <div class="home-category-copy">
+              <h3>Cangas e camisetas</h3>
+            </div>
+          </a>
+        </li>
+      </ul>
+      <p class="image-note">Fotos ilustrativas da coleção.</p>
+    </section>
+  </main>
+
+  <footer class="home-footer" id="contato">
+    <div class="shell">
+      <div class="home-contact">
+        <div>
+          <h2>Contato</h2>
+          <a class="home-email" href="mailto:fabio@mangue.com.br">fabio@mangue.com.br</a>
+        </div>
+        <a class="button button-outline" href="https://loja.mangue.com.br/">Visitar a loja</a>
+      </div>
+      <div class="home-footer-bottom">
+        <a class="brand footer-brand" href="#inicio" aria-label="MANGUE, voltar ao início">
+          <img src="/assets/caranguejo.png" width="32" height="24" alt="">
+          <span>MANGUE</span>
+        </a>
+        <a class="text-link" href="#inicio">Voltar ao início</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

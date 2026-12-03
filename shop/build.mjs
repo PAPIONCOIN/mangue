@@ -9,6 +9,7 @@ const publicFiles = [
   "store.html",
   "admin.html",
   "styles.css",
+  "home.css",
   "store.css",
   "store.js",
   "admin.css",
