@@ -125,8 +125,6 @@ html:has(.mangue-home) {
   width: min(100%, 46rem);
   height: auto;
   margin-inline: auto;
-  outline: 1px solid rgb(11 34 48 / 20%);
-  outline-offset: -1px;
 }
 
 .home-collection {
@@ -299,8 +297,16 @@ html:has(.mangue-home) {
   gap: 1rem;
 }
 
-.home-footer-bottom img {
-  filter: brightness(0) invert(1);
+.home-footer-logo {
+  display: block;
+  flex: none;
+  width: clamp(5.5rem, 11vw, 7rem);
+}
+
+.home-footer-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .home-footer-bottom .text-link {
