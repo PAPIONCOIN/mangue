@@ -48,7 +48,7 @@ export async function shippingQuotes(lines, destination) {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      "User-Agent": "Loja MANGUE (manguesurf@gmail.com)",
+      "User-Agent": "Loja MANGUE (fabio@mangue.com.br)",
     },
     body: JSON.stringify({
       from: { postal_code: origin },
