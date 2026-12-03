@@ -2,7 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { BlobPreconditionFailedError, get, put } from "@vercel/blob";
-import { demoCatalog, photoPattern, ShopError } from "./catalog.mjs";
+import { demoCatalog, migrateCatalog, photoPattern, ShopError } from "./catalog.mjs";
 
 const catalogPath = "mangue/catalog.json";
 const localDirectory = process.env.VERCEL ? "" : process.env.MANGUE_LOCAL_DATA;
@@ -31,11 +31,11 @@ export async function readCatalog() {
     const file = await get(catalogPath, { access: "private", useCache: false });
     if (file) {
       const products = await new Response(file.stream).json();
-      return { products, revision: file.blob.etag };
+      return { products: migrateCatalog(products), revision: file.blob.etag };
     }
   } else if (localDirectory) {
     const file = await readLocal("catalog.json");
-    if (file) return { products: JSON.parse(file), revision: digest(file) };
+    if (file) return { products: migrateCatalog(JSON.parse(file)), revision: digest(file) };
   }
   return { products: demoCatalog, revision: "" };
 }

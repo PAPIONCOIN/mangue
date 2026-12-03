@@ -219,6 +219,47 @@ html:has(.mangue-home) {
   text-underline-offset: .16em;
 }
 
+.home-neoprene-entry {
+  grid-column: 1 / -1;
+}
+
+.home-neoprene {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  border: 0;
+  background: var(--deep);
+  color: var(--white);
+}
+
+.home-neoprene:focus-visible {
+  outline-color: var(--deep);
+}
+
+.home-neoprene .home-category-image {
+  aspect-ratio: 1;
+}
+
+.home-neoprene .home-category-copy {
+  padding: clamp(1.4rem, 5vw, 4.5rem);
+}
+
+.home-neoprene h3 {
+  font-size: clamp(2.6rem, 6vw, 5.85rem);
+}
+
+.home-neoprene .home-category-copy p {
+  color: var(--white);
+  font-size: 1rem;
+}
+
+.home-neoprene .text-link {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--accent);
+  text-decoration: underline;
+}
+
 .home-footer {
   background: var(--deep);
   color: var(--white);
@@ -324,16 +365,21 @@ html:has(.mangue-home) {
   }
 
   .home-categories {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .7rem;
   }
 
   .home-category-image {
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 1;
   }
 
   .home-category-copy {
     min-height: 0;
+    padding: .7rem;
+  }
+
+  .home-neoprene {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

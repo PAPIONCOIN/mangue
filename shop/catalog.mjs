@@ -1,7 +1,11 @@
 export const categories = {
   "moda-praia": "Moda praia",
   bones: "Bonés",
-  "cangas-camisetas": "Cangas e camisetas",
+  canga: "Canga",
+  camiseta: "Camiseta",
+  bermuda: "Bermuda",
+  vestido: "Vestido",
+  neoprene: "Neoprene",
 };
 
 export class ShopError extends Error {
@@ -12,22 +16,25 @@ export class ShopError extends Error {
 }
 
 const seedProducts = [
-  ["biquini-mangue", "Biquíni MANGUE", "moda-praia", 18900, "/assets/moda-praia.webp", "top", ["P", "M", "G"], 180],
-  ["sunga-black", "Sunga Black", "moda-praia", 12900, "/assets/moda-praia.webp", "bottom", ["P", "M", "G", "GG"], 150],
-  ["maio-restinga", "Maiô Restinga", "moda-praia", 21900, "/assets/moda-praia.webp", "center", ["P", "M", "G"], 220],
-  ["bone-costeiro", "Boné Costeiro", "bones", 9900, "/assets/bones.webp", "center", [], 100],
-  ["canga-sunset", "Canga Sunset", "cangas-camisetas", 8900, "/assets/cangas-camisetas.webp", "bottom", [], 380],
-  ["camiseta-surf", "Camiseta Surf", "cangas-camisetas", 14900, "/assets/cangas-camisetas.webp", "top", ["P", "M", "G", "GG"], 240],
+  ["biquini-mangue", "Biquíni MANGUE", "moda-praia", 18900, "top", ["P", "M", "G"], 180],
+  ["sunga-black", "Sunga Black", "moda-praia", 12900, "bottom", ["P", "M", "G", "GG"], 150],
+  ["maio-restinga", "Maiô Restinga", "moda-praia", 21900, "center", ["P", "M", "G"], 220],
+  ["bone-costeiro", "Boné Costeiro", "bones", 9900, "center", [], 100],
+  ["canga-sunset", "Canga Sunset", "canga", 8900, "center", [], 380],
+  ["camiseta-surf", "Camiseta Surf", "camiseta", 14900, "center", ["P", "M", "G", "GG"], 240],
+  ["bermuda-surf", "Bermuda Surf", "bermuda", 15900, "center", ["P", "M", "G", "GG"], 280],
+  ["vestido-brisa", "Vestido Brisa", "vestido", 19900, "center", ["P", "M", "G"], 300],
+  ["camiseta-neoprene-mangue", "Camiseta de neoprene manga longa", "neoprene", 24900, "center", ["P", "M", "G", "GG"], 420],
 ];
 
 export const demoCatalog = seedProducts.map(([
-  id, name, category, priceCents, image, imagePosition, sizes, weightGrams,
+  id, name, category, priceCents, imagePosition, sizes, weightGrams,
 ]) => ({
   id,
   name,
   category,
   priceCents,
-  image,
+  image: "/assets/" + category + ".webp",
   imagePosition,
   sizes,
   stock: 12,
@@ -37,6 +44,47 @@ export const demoCatalog = seedProducts.map(([
   heightCm: category === "bones" ? 11 : 4,
   lengthCm: 24,
 }));
+
+const combinedCategory = "cangas-camisetas";
+const addedDemoCategories = new Set(["bermuda", "vestido", "neoprene"]);
+
+function categoryFromStoredProduct({ id, name, category }) {
+  if (category !== combinedCategory && category !== "moda-praia") return category;
+  const label = name.toLowerCase();
+  if (/\bneoprene\b/.test(label)) return "neoprene";
+
+  if (category === combinedCategory) {
+    const type = label.match(/\b(canga|camiseta|bermuda|vestido)s?\b/)?.[1];
+    return type ?? (id === "camiseta-surf" ? "camiseta" : "canga");
+  }
+  return label.match(/\b(bermuda|vestido)s?\b/)?.[1] ?? category;
+}
+
+export function migrateCatalog(products) {
+  const oldDemo = products.some(({ id, category }) =>
+    category === combinedCategory && (id === "canga-sunset" || id === "camiseta-surf"),
+  );
+  const migrated = products.map((product) => {
+    const category = categoryFromStoredProduct(product);
+    if (category === product.category) return product;
+    const usedCategoryImage = product.image === "/assets/" + product.category + ".webp";
+    return {
+      ...product,
+      category,
+      image: usedCategoryImage ? "/assets/" + category + ".webp" : product.image,
+      imagePosition: usedCategoryImage ? "center" : product.imagePosition,
+    };
+  });
+  if (!oldDemo) return migrated;
+
+  // A primeira edição grava as categorias individuais e encerra a inclusão dos exemplos.
+  const presentCategories = new Set(migrated.map((product) => product.category));
+  const presentIds = new Set(migrated.map((product) => product.id));
+  const examples = demoCatalog.filter(({ id, category }) =>
+    addedDemoCategories.has(category) && !presentCategories.has(category) && !presentIds.has(id),
+  );
+  return [...migrated, ...examples];
+}
 
 export const photoPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(?:jpg|png|webp)$/;
 const assetPattern = /^\/assets\/[a-z0-9-]+\.(?:webp|png|jpg|jpeg)$/;

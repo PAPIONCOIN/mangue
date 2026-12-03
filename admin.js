@@ -1,11 +1,6 @@
 const $ = (selector) => document.querySelector(selector);
 const endpoint = "/api/shop?action=";
 const money = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
-const artwork = {
-  "moda-praia": "/assets/moda-praia.webp",
-  bones: "/assets/bones.webp",
-  "cangas-camisetas": "/assets/cangas-camisetas.webp",
-};
 const loginForm = $("#admin-login");
 const logoutButton = $("#admin-logout");
 const catalogSection = $("#admin-catalog");
@@ -197,6 +192,8 @@ editForm.addEventListener("submit", async (event) => {
     if (values.photo.size && !uploadedPhoto) {
       uploadedPhoto = (await api("admin-photo", values.photo)).image;
     }
+    const categoryImage = "/assets/" + values.category + ".webp";
+    const customImage = editing?.image !== "/assets/" + editing?.category + ".webp" ? editing?.image : "";
     const product = {
       name: values.name,
       category: values.category,
@@ -204,7 +201,7 @@ editForm.addEventListener("submit", async (event) => {
       description: values.description,
       stock: Number(values.stock),
       sizes: values.sizes.split(",").map((size) => size.trim()).filter(Boolean),
-      image: uploadedPhoto || editing?.image || artwork[values.category],
+      image: uploadedPhoto || customImage || categoryImage,
       weightGrams: Number(values.weightGrams),
       widthCm: Number(values.widthCm),
       heightCm: Number(values.heightCm),
