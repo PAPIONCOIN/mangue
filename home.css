@@ -205,49 +205,10 @@ html:has(.mangue-home) {
   text-underline-offset: .16em;
 }
 
-.home-neoprene-entry {
-  grid-column: 1 / -1;
-}
-
-.home-neoprene {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: center;
-  border: 0;
-  background: var(--deep);
-  color: var(--white);
-}
-
-.home-neoprene:focus-visible {
-  outline-color: var(--deep);
-}
-
-.home-neoprene .home-category-image {
-  aspect-ratio: 1;
-}
-
-.home-neoprene .home-category-copy {
-  padding: clamp(1.4rem, 5vw, 4.5rem);
-}
-
-.home-neoprene h3 {
-  font-size: clamp(2.6rem, 6vw, 5.85rem);
-}
-
-.home-neoprene .home-category-copy p {
-  color: var(--white);
-  font-size: 1rem;
-}
-
-.home-neoprene .text-link {
-  display: inline-block;
-  margin-top: 1rem;
-  color: var(--accent);
-  text-decoration: underline;
-}
-
 .home-footer {
-  background: var(--deep);
+  background:
+    linear-gradient(180deg, rgb(11 34 48 / 58%), rgb(11 34 48 / 69%) 57%, rgb(11 34 48 / 82%)),
+    var(--deep) url("/assets/mangue-paisagem-rodape.webp") center 82% / cover no-repeat;
   color: var(--white);
 }
 
@@ -267,16 +228,14 @@ html:has(.mangue-home) {
 .home-contact::before {
   position: absolute;
   z-index: -1;
-  inset-block-start: 0;
+  inset-block-start: 50%;
   inset-inline-start: 50%;
-  height: 100%;
-  max-width: 100%;
+  width: min(32%, 25rem);
   aspect-ratio: 960 / 569;
-  transform: translateX(-50%);
+  transform: translate(-50%, -50%);
   background: url("/assets/mangue-emblema.webp") center / contain no-repeat;
-  mask-image: radial-gradient(ellipse closest-side, #000 66%, rgb(0 0 0 / 80%) 82%, transparent);
+  clip-path: ellipse(40.25% 46.6% at 49.45% 49.1%);
   opacity: .4;
-  filter: brightness(1.08);
   pointer-events: none;
   content: "";
 }
@@ -382,8 +341,27 @@ html:has(.mangue-home) {
     padding: .7rem;
   }
 
-  .home-neoprene {
-    grid-template-columns: minmax(0, 1fr);
+  .home-footer {
+    background-position: center, 28% center;
+  }
+
+  .home-contact {
+    min-height: 0;
+    flex-direction: column;
+    gap: 1rem;
+    padding-block: 1.65rem 1.9rem;
+    text-align: center;
+  }
+
+  .home-contact::before {
+    position: static;
+    width: min(54%, 12.5rem);
+    transform: none;
+  }
+
+  .home-footer-bottom {
+    min-height: 3.5rem;
+    justify-content: center;
   }
 }
 

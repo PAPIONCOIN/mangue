@@ -16,26 +16,33 @@ export class ShopError extends Error {
 }
 
 const seedProducts = [
-  ["biquini-mangue", "Biquíni MANGUE", "moda-praia", 18900, "top", ["P", "M", "G"], 180],
-  ["sunga-black", "Sunga Black", "moda-praia", 12900, "bottom", ["P", "M", "G", "GG"], 150],
-  ["maio-restinga", "Maiô Restinga", "moda-praia", 21900, "center", ["P", "M", "G"], 220],
-  ["bone-costeiro", "Boné Costeiro", "bones", 9900, "center", [], 100],
-  ["canga-sunset", "Canga Sunset", "canga", 8900, "center", [], 380],
-  ["camiseta-surf", "Camiseta Surf", "camiseta", 14900, "center", ["P", "M", "G", "GG"], 240],
-  ["bermuda-surf", "Bermuda Surf", "bermuda", 15900, "center", ["P", "M", "G", "GG"], 280],
-  ["vestido-brisa", "Vestido Brisa", "vestido", 19900, "center", ["P", "M", "G"], 300],
-  ["camiseta-neoprene-mangue", "Camiseta de neoprene manga longa", "neoprene", 24900, "center", ["P", "M", "G", "GG"], 420],
+  ["biquini-mangue", "Biquíni MANGUE", "moda-praia", 18900, ["P", "M", "G"], 180],
+  ["sunga-black", "Sunga Black", "moda-praia", 12900, ["P", "M", "G", "GG"], 150],
+  ["maio-restinga", "Maiô Restinga", "moda-praia", 21900, ["P", "M", "G"], 220],
+  ["bone-costeiro", "Boné Costeiro", "bones", 9900, [], 100],
+  ["canga-sunset", "Canga Sunset", "canga", 8900, [], 380],
+  ["camiseta-surf", "Camiseta Surf", "camiseta", 14900, ["P", "M", "G", "GG"], 240],
+  ["bermuda-surf", "Bermuda Surf", "bermuda", 15900, ["P", "M", "G", "GG"], 280],
+  ["vestido-brisa", "Vestido Brisa", "vestido", 19900, ["P", "M", "G"], 300],
+  ["camiseta-neoprene-mangue", "Camiseta de neoprene manga longa", "neoprene", 24900, ["P", "M", "G", "GG"], 420],
 ];
 
+const individualBeachwearPhotos = new Set(["biquini-mangue", "sunga-black", "maio-restinga"]);
+
+function defaultProductImage(id, category) {
+  const filename = category === "moda-praia" && individualBeachwearPhotos.has(id) ? id : category;
+  return "/assets/" + filename + ".webp";
+}
+
 export const demoCatalog = seedProducts.map(([
-  id, name, category, priceCents, imagePosition, sizes, weightGrams,
+  id, name, category, priceCents, sizes, weightGrams,
 ]) => ({
   id,
   name,
   category,
   priceCents,
-  image: "/assets/" + category + ".webp",
-  imagePosition,
+  image: defaultProductImage(id, category),
+  imagePosition: "center",
   sizes,
   stock: 12,
   description: "",
@@ -66,12 +73,13 @@ export function migrateCatalog(products) {
   );
   const migrated = products.map((product) => {
     const category = categoryFromStoredProduct(product);
-    if (category === product.category) return product;
     const usedCategoryImage = product.image === "/assets/" + product.category + ".webp";
+    const image = usedCategoryImage ? defaultProductImage(product.id, category) : product.image;
+    if (category === product.category && image === product.image) return product;
     return {
       ...product,
       category,
-      image: usedCategoryImage ? "/assets/" + category + ".webp" : product.image,
+      image,
       imagePosition: usedCategoryImage ? "center" : product.imagePosition,
     };
   });
