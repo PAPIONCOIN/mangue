@@ -590,7 +590,8 @@
   }
 
   .store-hero img {
-    height: clamp(13rem, 57vw, 19rem);
+    height: clamp(13rem, 57vw, 21rem);
+    object-position: center 57%;
   }
 
   .catalog-heading {
